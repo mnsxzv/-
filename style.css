@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #050a18; /* Негізгі қараңғы фон */
+    color: white;
+    /* Мобильді құрылғыда айналдыру мүмкіндігі үшін */
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+/* Фондық градиенттерді бүкіл экранға бекіту */
+.background-blobs {
+    position: fixed; /* Scroll жасағанда бір орында тұру үшін */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #0a0f25 0%, #050a18 100%);
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    top: -200px;
+    right: -100px;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, #1d4ed8, #2dd4bf);
+    bottom: -150px;
+    left: -100px;
+}
+
+.container {
+    width: 90%;
+    max-width: 460px;
+    margin: auto;
+    z-index: 1;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.formula-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto; /* Формула сыймай қалса, айналдыруға болады */
+}
+
+/* МОБИЛЬДІ ҚҰРЫЛҒЫЛАР ҮШІН ЖАУАПТЫ ТОР (RESPONSIVE GRID) */
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Компьютерде 2 баған */
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Экран 600px-ден кіші болса (Мобильді телефондар) */
+@media (max-width: 600px) {
+    .input-grid {
+        grid-template-columns: 1fr; /* Телефонда 1 бағанға ауысады */
+    }
+    
+    .full-width {
+        grid-column: span 1; /* Телефонда толық енді алады */
+    }
+    
+    .glass-card {
+        padding: 20px; /* Телефонда шеттері тым үлкен болмауы үшін */
+    }
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+label {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    margin-bottom: 6px;
+    margin-left: 4px;
+}
+
+input {
+    width: 100%; /* Ұяшық енін толықтай толтыру */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: #6366f1;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: #6366f1;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(99, 102, 241, 0.15);
+    border-radius: 16px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    text-align: center;
+}
+
+.hidden { display: none; }

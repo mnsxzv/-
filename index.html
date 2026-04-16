@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жылу есептегіш — Smart Project</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <div class="glass-card">
+            <h1>Жылу мөлшерін есептеу</h1>
+            <div class="formula-box">
+                \[Q = \frac{\lambda \cdot A \cdot \Delta T}{d}\]
+            </div>
+            
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Коэффициент (\(\lambda\))</label>
+                    <input type="number" id="lambda" placeholder="Вт/(м·К)" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Аудан (\(A\), \(м^2\))</label>
+                    <input type="number" id="area" placeholder="0.00">
+                </div>
+                <div class="input-group">
+                    <label>Сыртқы темп. (\(T_{ext}\))</label>
+                    <input type="number" id="t_ext" placeholder="°C">
+                </div>
+                <div class="input-group">
+                    <label>Ішкі темп. (\(T_{int}\))</label>
+                    <input type="number" id="t_int" placeholder="°C">
+                </div>
+                <div class="input-group full-width">
+                    <label>Қабырға қалыңдығы (\(d\), м)</label>
+                    <input type="number" id="thickness" placeholder="Метрмен жазыңыз" step="0.01">
+                </div>
+            </div>
+
+            <button onclick="calculateQ()">Есептеу</button>
+
+            <div id="result-container" class="result hidden">
+                <span class="res-label">Есептелген жылу мөлшері:</span>
+                <div class="res-display">
+                    <span id="q-value">0</span> <small>Вт</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
